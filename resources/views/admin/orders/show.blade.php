@@ -54,7 +54,12 @@
                     <table class="table mb-0">
                         <tr>
                             <th>Name</th>
-                            <td>{{ $order->user->full_name }}</td>
+                            <td>
+                                {{ $order->user->full_name }}
+                                @if ($order->user->trashed())
+                                    <span class="badge bg-danger-subtle text-danger">Deleted account</span>
+                                @endif
+                            </td>
                         </tr>
                         <tr>
                             <th>Email</th>
@@ -100,7 +105,12 @@
                                                 {{ $item->product->name }}
                                             </a>
                                         </td>
-                                        <td>{{ $item->seller?->full_name ?? 'Store' }}</td>
+                                        <td>
+                                            {{ $item->seller?->full_name ?? 'Store' }}
+                                            @if ($item->seller?->trashed())
+                                                <span class="badge bg-danger-subtle text-danger">Deleted account</span>
+                                            @endif
+                                        </td>
                                         <td>{{ $item->quantity }}</td>
                                         {{-- The price this line was sold at, not the price today. --}}
                                         <td>&#8377; {{ number_format($item->unit_price, 2) }}</td>

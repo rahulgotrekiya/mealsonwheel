@@ -297,6 +297,28 @@ class AdminOrdersUsersTest extends TestCase
         $this->assertSame($orderCount, Order::where('user_id', $customer->id)->count());
     }
 
+    public function test_orders_of_a_removed_customer_still_display(): void
+    {
+        $customer = $this->customer();
+        $order = $customer->orders()->firstOrFail();
+        $admin = $this->admin();
+
+        $this->actingAs($admin)->delete("/admin/users/{$customer->id}");
+
+        $this->get('/admin/orders')->assertOk()->assertSee($customer->email)->assertSee('Deleted account');
+        $this->get("/admin/orders/{$order->id}")->assertOk()->assertSee($customer->full_name)->assertSee('Deleted account');
+        $this->get('/admin/reports/orders')->assertOk();
+    }
+
+    public function test_orders_of_an_active_customer_are_not_flagged(): void
+    {
+        $order = $this->customer()->orders()->firstOrFail();
+
+        $this->actingAs($this->admin());
+        $this->get('/admin/orders')->assertOk()->assertDontSee('Deleted account');
+        $this->get("/admin/orders/{$order->id}")->assertOk()->assertDontSee('Deleted account');
+    }
+
     public function test_an_admin_cannot_remove_their_own_account(): void
     {
         $admin = $this->admin();

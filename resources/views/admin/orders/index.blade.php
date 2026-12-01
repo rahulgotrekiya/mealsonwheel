@@ -54,7 +54,11 @@
                                 <td>{{ $order->id }}</td>
                                 <td><code>{{ $order->transaction_id }}</code></td>
                                 <td>
-                                    {{ $order->user->full_name }}<br>
+                                    {{ $order->user->full_name }}
+                                    @if ($order->user->trashed())
+                                        <span class="badge bg-danger-subtle text-danger">Deleted account</span>
+                                    @endif
+                                    <br>
                                     <small class="text-muted">{{ $order->user->email }}</small>
                                 </td>
                                 <td class="text-success">&#8377; {{ number_format($order->total_amount, 2) }}</td>

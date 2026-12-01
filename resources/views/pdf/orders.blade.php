@@ -27,7 +27,12 @@
                 <tr>
                     <td>{{ $order->id }}</td>
                     <td>{{ $order->transaction_id }}</td>
-                    <td>{{ $order->user->full_name }}</td>
+                    <td>
+                        {{ $order->user->full_name }}
+                        @if ($order->user->trashed())
+                            <span class="muted">(deleted account)</span>
+                        @endif
+                    </td>
                     <td>{{ $order->created_at->format('Y-m-d') }}</td>
                     <td>{{ $order->status->label() }}</td>
                     <td class="num">&#8377; {{ number_format($order->total_amount, 2) }}</td>
