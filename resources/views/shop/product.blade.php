@@ -77,7 +77,7 @@
                                                         href="{{ route('category', $product->category) }}">{{ $product->category->name }}</a>
                                                 </span>
                                                 <p class="fw-6 mt-1">Description</p>
-                                                <p>{{ Str::limit(strip_tags($product->description), 180) }}</p>
+                                                <p>{{ Str::limit(html_entity_decode(strip_tags($product->description)), 180) }}</p>
                                             </div>
                                         </div>
                                     </div>

@@ -172,6 +172,21 @@ class CartTest extends TestCase
         $this->assertEmpty(session('cart'), 'the guest basket should be cleared once merged');
     }
 
+    public function test_a_guest_basket_follows_the_visitor_into_a_new_account(): void
+    {
+        $product = $this->product();
+
+        $this->post('/cart/add', ['id' => $product->id, 'quantity' => 2]);
+        $this->post('/register', [
+            'firstname' => 'New',
+            'lastname' => 'Customer',
+            'email' => 'new.customer@example.com',
+            'password' => 'password',
+        ]);
+
+        $this->post('/cart/fetch')->assertJson(['count' => 1, 'total_quantity' => 2]);
+    }
+
     public function test_merging_combines_quantities_rather_than_replacing_them(): void
     {
         $customer = $this->customer();

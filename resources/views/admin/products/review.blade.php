@@ -29,7 +29,7 @@
                                 Supplied by <strong>{{ $product->seller?->full_name ?? 'Store' }}</strong>,
                                 submitted {{ $product->updated_at->diffForHumans() }}
                             </p>
-                            <div class="small">{{ Str::limit(strip_tags($product->description), 220) }}</div>
+                            <div class="small">{{ Str::limit(html_entity_decode(strip_tags($product->description)), 220) }}</div>
                         </div>
                         <div class="col-md-4">
                             <form method="POST" action="{{ route('admin.reviews.approve', $product) }}" class="mb-2">

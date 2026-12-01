@@ -78,6 +78,18 @@ class CatalogTest extends TestCase
             ->assertSee($product->category->name, false);
     }
 
+    public function test_the_product_summary_shows_characters_not_their_entities(): void
+    {
+        // Stored rich text keeps "&" as "&amp;"; the plain-text summary must not
+        // escape it a second time and print the entity to the customer.
+        $product = Product::approved()->firstOrFail();
+        $product->update(['description' => '<p>Chicken & potato</p>']);
+
+        $this->get("/product/{$product->slug}")
+            ->assertOk()
+            ->assertDontSee('&amp;amp;', false);
+    }
+
     public function test_a_product_page_shows_every_image_it_has(): void
     {
         $product = Product::approved()->has('images', '>', 1)->with('images')->firstOrFail();
