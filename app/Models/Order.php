@@ -29,7 +29,8 @@ class Order extends Model
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        // Accounts are soft deleted; an order must still name who placed it.
+        return $this->belongsTo(User::class)->withTrashed();
     }
 
     public function items(): HasMany
