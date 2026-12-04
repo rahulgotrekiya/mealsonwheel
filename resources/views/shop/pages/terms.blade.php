@@ -94,9 +94,9 @@
                 <p>If you have any questions or concerns regarding these Terms and Conditions, feel free to contact us:
                 </p>
                 <p>
-                    <strong>Email:</strong> <a href="mailto:support@mealsonwheels.com">support@mealsonwheels.com</a><br>
-                    <strong>Phone:</strong> 9123654780<br>
-                    <strong>Address:</strong> B P College Of Computer Studies, Gandhinagar
+                    <strong>Email:</strong> <a href="mailto:support@mealsonwheels.test">support@mealsonwheels.test</a><br>
+                    <strong>Phone:</strong> +91 12345 67890<br>
+                    <strong>Address:</strong> LJ University, Ahmedabad, Gujarat 382210
                 </p>
 
 

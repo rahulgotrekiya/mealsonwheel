@@ -25,15 +25,15 @@
                 <div class="tf-content-left">
                     <div class="mb_20">
                         <p class="mb_15"><strong>Address</strong></p>
-                        <p>B P College Of Computer Studies, Gandhinagar</p>
+                        <p>LJ University, Ahmedabad, Gujarat 382210</p>
                     </div>
                     <div class="mb_20">
                         <p class="mb_15"><strong>Phone</strong></p>
-                        <p>9123654780</p>
+                        <p>+91 12345 67890</p>
                     </div>
                     <div class="mb_20">
                         <p class="mb_15"><strong>Email</strong></p>
-                        <p>support@mealsonwheels.com</p>
+                        <p>support@mealsonwheels.test</p>
                     </div>
                     <div>
                         <ul class="tf-social-icon d-flex gap-20 style-default">
@@ -81,7 +81,7 @@
 
     <div class="w-100">
         <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.076247589087!2d72.6551633!3d23.2403123!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395c2b9bc02e8803%3A0x48d245a8f0271504!2sBholabhai%20Patel%20College%20of%20Computer%20Studies!5e0!3m2!1sen!2sin!4v1738079932128!5m2!1sen!2sin"
+            src="https://maps.google.com/maps?q=LJ%20University%2C%20Sarkhej%2C%20Ahmedabad&output=embed"
             width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>

@@ -131,7 +131,7 @@
                         </svg>
                     </div>
                     <div class="number d-grid">
-                        <a href="tel:+919123654780" class="phone"> 9123654780</a>
+                        <a href="tel:+911234567890" class="phone"> +91 12345 67890</a>
                         <span class="fw-5 text">Support Center</span>
                     </div>
                 </div>

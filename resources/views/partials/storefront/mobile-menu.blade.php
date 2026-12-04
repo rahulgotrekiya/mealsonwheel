@@ -50,13 +50,13 @@
 
                 <ul class="mb-info">
                     <li>
-                        <p>Address: B P College Of Computer Studies, Gandhinagar</p>
+                        <p>Address: LJ University, Ahmedabad, Gujarat 382210</p>
                     </li>
                     <li>
-                        <p>Email: <a href="mailto:support@mealsonwheels.com">support@mealsonwheels.com</a></p>
+                        <p>Email: <a href="mailto:support@mealsonwheels.test">support@mealsonwheels.test</a></p>
                     </li>
                     <li>
-                        <p>Phone: <a href="tel:+919123654780">9123654780</a></p>
+                        <p>Phone: <a href="tel:+911234567890">+91 12345 67890</a></p>
                     </li>
                 </ul>
             </div>
