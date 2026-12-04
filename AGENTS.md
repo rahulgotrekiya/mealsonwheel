@@ -12,11 +12,9 @@ customers shop, merchants supply, and admins run the store.
 
 ## Running it
 
-The development environment is pinned with Nix, so the PHP version, extensions, Composer and Node
-all match what CI uses:
+Needs PHP 8.4 with Composer on PATH:
 
 ```sh
-nix develop            # optional; a matching PHP 8.4 on PATH works just as well
 composer install
 cp .env.example .env && php artisan key:generate
 php artisan migrate --seed

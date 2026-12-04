@@ -21,16 +21,15 @@ merchant applications, accounts, and reporting.
 - PHP 8.4, Laravel 13
 - MariaDB 11 in development and production; the test suite runs on in-memory SQLite
 - Bootstrap 5, served as static assets — no frontend build step
-- Nix flake for a pinned development environment, Docker for a release image
+- Docker for a release image
 
 ## Running it
 
-Either works. The Nix flake pins PHP, Composer and Node to the versions CI uses.
+Either works.
 
-**On your machine**
+**On your machine** (PHP 8.4 with Composer)
 
 ```sh
-nix develop                  # optional; a PHP 8.4 on PATH works too
 composer install
 cp .env.example .env && php artisan key:generate
 php artisan migrate --seed
