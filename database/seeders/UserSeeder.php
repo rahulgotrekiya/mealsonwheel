@@ -12,7 +12,7 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
-        $admin = User::updateOrCreate(
+        $admin = User::withTrashed()->updateOrCreate(
             ['email' => 'admin@mealsonwheels.test'],
             [
                 'firstname' => 'Rahul',
@@ -25,7 +25,7 @@ class UserSeeder extends Seeder
             ]
         );
 
-        $customer = User::updateOrCreate(
+        $customer = User::withTrashed()->updateOrCreate(
             ['email' => 'customer@mealsonwheels.test'],
             [
                 'firstname' => 'Sachin',
@@ -33,7 +33,7 @@ class UserSeeder extends Seeder
                 'password' => 'password',
                 'role' => UserRole::Customer,
                 'status' => UserStatus::Active,
-                'phone' => '8320959002',
+                'phone' => '1234567801',
             ]
         );
 
@@ -82,7 +82,7 @@ class UserSeeder extends Seeder
         ];
 
         foreach ($merchants as $merchant) {
-            User::updateOrCreate(
+            User::withTrashed()->updateOrCreate(
                 ['email' => $merchant['email']],
                 [
                     'firstname' => $merchant['firstname'],
