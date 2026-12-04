@@ -21,3 +21,6 @@ bootstrap/cache/*.php
 Dockerfile
 compose.yaml
 .dockerignore
+
+# Documentation only
+docs
